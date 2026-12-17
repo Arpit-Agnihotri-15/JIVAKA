@@ -1,0 +1,194 @@
+﻿.bar nav {
+  flex-wrap: wrap;
+}
+.size,
+.size[aria-pressed] {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  color: #006559;
+  padding: 2px;
+  font-weight: 600;
+}
+.demo {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  margin-top: 12%;
+}
+.demo .sample {
+  width: 74%;
+  margin: 0;
+  transform: none;
+  padding: 5%;
+  box-shadow: 0 16px 42px #093e403d;
+}
+.sample dl {
+  display: block;
+}
+.sample dl div,
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sample dd {
+  font-weight: 600;
+}
+.switcher {
+  display: flex;
+  background: white;
+  border-radius: 40px;
+  padding: 5px;
+}
+.switcher button {
+  font-size: 14px;
+  border: none;
+  border-radius: 30px;
+  padding: 9px 12px;
+}
+.switcher button:hover {
+  box-shadow: inset 0 0 0 2px #006559;
+}
+.scene {
+  min-height: 430px;
+}
+.hero {
+  padding: 52px 0 68px;
+}
+.steps article {
+  border: none;
+  border-radius: 22px;
+  padding: 26px;
+  background: #fffef9;
+  height: 100%;
+}
+.steps article:nth-child(2) {
+  background: #fff1d6;
+}
+.steps article:last-child {
+  background: #133f3b;
+  color: white;
+}
+.steps article:last-child :is(p, small) {
+  color: #d9efe6;
+}
+.questions {
+  padding: 72px 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 5%;
+}
+details {
+  border-top: 1px solid #c8d8d3;
+  padding: 20px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+progress {
+  width: 100%;
+  accent-color: #006559;
+}
+.checklist {
+  padding: 20px;
+  background: #edf6f2;
+  border-radius: 18px;
+  margin: 15px 0;
+}
+.line {
+  align-items: center;
+  margin-top: 8px;
+}
+.line button {
+  padding: 5px 12px;
+  font-size: 15px;
+}
+.large body,
+.large :is(input, button, .bar, footer, .note, aside, p, label, article) {
+  font-size: 21px;
+  line-height: 1.65;
+}
+.large .bar,
+.large .bar nav,
+.large .switcher {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.large .switcher button {
+  font-size: 18px;
+}
+.large .scene {
+  aspect-ratio: auto;
+  min-height: 510px;
+}
+.large .sample {
+  font-size: 18px;
+}
+.large .sample small {
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .questions {
+    display: block;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .bar nav {
+    order: 3;
+    width: 100%;
+  }
+  .scene {
+    aspect-ratio: auto;
+  }
+  .demo .sample {
+    width: 83%;
+    font-size: 15px;
+  }
+  .switcher button {
+    padding: 8px;
+  }
+  .large .switcher button {
+    font-size: 16px;
+  }
+  .large .bar nav {
+    gap: 14px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+@media print {
+  body:has(.printable)
+    :is(
+      .bar,
+      footer,
+      .account header,
+      nav,
+      aside,
+      button,
+      .instructions,
+      [role="status"]
+    ) {
+    display: none !important;
+  }
+  .account {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .printable article {
+    break-inside: avoid;
+  }
+  .printable {
+    color: black;
+  }
+}

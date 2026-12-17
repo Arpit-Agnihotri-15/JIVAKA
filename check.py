@@ -1,4 +1,5 @@
-﻿import os, tempfile, secrets
+﻿from pathlib import Path
+import os, tempfile, secrets
 from fastapi.testclient import TestClient
 with tempfile.TemporaryDirectory() as temp:
     os.environ.update(VAULT_KEY=secrets.token_hex(32), LOCAL_OTP="1", DATABASE_URL="sqlite:///"+temp+"/test.db")
@@ -20,7 +21,7 @@ with tempfile.TemporaryDirectory() as temp:
     row["version"]=1
     assert client.get(route).json()==row
     assert client.put(route,json=row).json()["version"]==2
-    assert b"Test Person" not in open(temp+"/test.db","rb").read()
+    assert b"Test Person" not in Path(temp,"test.db").read_bytes()
     client.post("/api/logout")
     assert client.get(route).status_code==401
     enter("+918888888888")

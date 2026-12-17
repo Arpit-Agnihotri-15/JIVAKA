@@ -1,40 +1,108 @@
-﻿'use client'
-import {useState} from 'react'
-const fields={name:'Full name', allergies:'Allergies', medications:'Current medicines', conditions:'Medical conditions', contact:'Emergency contact and phone', insurance:'Insurance policies', accounts:'Accounts and subscriptions'}
-type Data=Record<keyof typeof fields,string>&{version:number}
-const blank:Data={version:0,name:'',allergies:'',medications:'',conditions:'',contact:'',insurance:'',accounts:''}
-async function api(route:string,body?:unknown){
- const res=await fetch('/api/'+route,{method:body?(route==='vault'?'PUT':'POST'):'GET',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
- const data=await res.json()
- if(!res.ok)throw Error(typeof data.detail==='string'?data.detail:'Check the fields and try again.')
- return data
-}
-export default function Home(){
- const [record,set]=useState(blank),[step,go]=useState('Phone'),[phone,number]=useState(''),[code,pin]=useState(''),[msg,say]=useState(''),[busy,wait]=useState(false)
- const inside=['Vault','Passport'].includes(step)
- async function run(action:string){
- wait(true);say('')
- try{
- if(action==='Phone'){await api('code',{phone});go('Code')}
- if(action==='Code'){await api('login',{phone,code});set(await api('vault')??blank);pin('');go('Vault')}
- if(action==='Vault'){set(await api('vault',record));say('Saved to your vault.')}
- if(action==='Exit'){await api('logout',{});set(blank);number('');go('Phone')}
- }catch(e){say(e instanceof Error?e.message:'Connection failed')}
- finally{wait(false)}
- }
- return <main>
- <header><strong>✚　JIVAKA</strong>{inside?<button disabled={busy} onClick={()=>run('Exit')}>Sign out</button>:<span>Family health vault</span>}</header>
- <aside>Local development · Use fictional details only</aside>
- {inside&&<nav>{['Vault','Passport'].map(t=><button key={t} aria-pressed={step===t} onClick={()=>{go(t);say('')}}>{t}</button>)}</nav>}
- <section><small>{inside?'MY HEALTH':'PRIVATE ACCESS'}</small>
- <h1>{{Phone:'Your family’s health, in one place.',Code:'Enter your code',Vault:'My vault',Passport:'Passport preview'}[step]}</h1>
- {step==='Passport'?<><p>Includes unsaved edits. Only you can see this preview.</p>
- {(['name','allergies','medications','conditions','contact'] as const).map(k=><article key={k}><b>{fields[k]}</b><div>{record[k]||'Not provided'}</div></article>)}</>:
- <form onSubmit={e=>{e.preventDefault();run(step)}}>
- {step==='Phone'?<label>Indian mobile number<input required type="tel" placeholder="+919876543210" pattern="[+]91[6-9][0-9]{9}" value={phone} onChange={e=>number(e.target.value)}/></label>:
- step==='Code'?<><label>Six-digit code from the API terminal<input required inputMode="numeric" pattern="[0-9]{6}" value={code} onChange={e=>pin(e.target.value)}/></label><button type="button" disabled={busy} onClick={()=>{go('Phone');pin('');say('')}}>Back to phone</button></>:
- <><p>Leave unknown details blank. Never enter passwords or PINs.</p>
- {(Object.keys(fields) as (keyof typeof fields)[]).map(k=><label key={k}>{fields[k]}<input required={k==='name'} disabled={busy} maxLength={k==='name'?80:800} value={record[k]} onChange={e=>{say('');set({...record,[k]:e.target.value})}}/></label>)}</>}
- <button className="primary" disabled={busy}>{busy?'Working…':inside?'Save vault':step==='Phone'?'Get local code →':'Sign in →'}</button></form>}
- <p role="status">{msg}</p></section></main>
+import Explorer from "./Explorer";
+export default function Home() {
+  return (
+    <main>
+      <div className="hero wrap">
+        <div>
+          <small>Family health vault</small>
+          <h1>
+            Health details,
+            <br />
+            <em>close at hand.</em>
+          </h1>
+          <p>
+            Keep medicines, allergies and emergency contacts together. Turn the
+            essentials into a personal health passport you can review at a
+            glance.
+          </p>
+          <div className="actions">
+            <a className="pill" href="/login">
+              Explore the vault →
+            </a>
+            <a href="#features">How it works ↓</a>
+          </div>
+          <p className="note">Local preview · Use fictional details only</p>
+        </div>
+        <div className="scene">
+          <svg
+            viewBox="0 0 500 500"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <circle cx="365" cy="110" r="65" fill="#ffca79" />
+            <path fill="#aacabc" d="M0 210 Q98 85 272 196 T500 160V500H0" />
+            <path fill="#589788" d="M0 315 Q180 350 325 218 T500 202V500H0" />
+            <path fill="#195957" d="M0 245 Q120 265 215 354 T500 290V500H0" />
+            <path fill="#093e40" d="M0 450 Q180 325 315 399 T500 350V500H0" />
+            <path
+              stroke="#185451"
+              strokeWidth="3"
+              fill="none"
+              d="M65 96q12 -2 18 8q4 -11 16 -12 M100 68q8 0 12 6q4 -8 11 -8"
+            />
+          </svg>
+          <Explorer />
+        </div>
+      </div>
+      <section id="features">
+        <div className="wrap">
+          <small>How it works</small>
+          <h2>From scattered notes to one clear summary.</h2>
+          <div className="steps">
+            {[
+              [
+                "Build your record",
+                "Add a name, medicines, allergies and a person to contact in an emergency.",
+              ],
+              [
+                "Keep private notes",
+                "Record policy details and subscriptions separately from your passport. Leave out passwords and PINs.",
+              ],
+              [
+                "Review your passport",
+                "Check the essentials in a compact view. Only the signed-in owner can see it.",
+              ],
+            ].map(([title, copy], i) => (
+              <article key={title}>
+                <small>0{i + 1}</small>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="wrap questions" id="help">
+        <div>
+          <small>Quick answers</small>
+          <h2>Before you start</h2>
+        </div>
+        <div>
+          {[
+            [
+              "Can I try Jivaka without signing in?",
+              "Switch between Passport, Vault and Checklist in the sample above. These examples never enter your account.",
+            ],
+            [
+              "What goes on my passport?",
+              "Your name, allergies, medicines, conditions and emergency contact. Insurance and subscription notes stay in your vault.",
+            ],
+            [
+              "Can I take a copy to an appointment?",
+              "Open Passport after signing in and select Print passport. Your browser can save a PDF. Printed and downloaded copies are outside the encrypted vault.",
+            ],
+            [
+              "Can I use my real details?",
+              "Use fictional information only. This local preview shows login codes in the API terminal and keeps the encryption key on this computer.",
+            ],
+          ].map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
 }

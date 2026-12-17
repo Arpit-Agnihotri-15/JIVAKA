@@ -9,9 +9,9 @@
 | Vault | `V6` Medical summary | Must | Pending acceptance | Main PRD §5, §17.4 |
 | Vault | `V7` Emergency instruction pointers (Should) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
 | Vault | `V8` Trusted contacts and invitations | Must | Pending acceptance | Main PRD §5, §17.4 |
-| Vault | `V9` Completeness score (Should) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
+| Vault | `V9` Completeness score (Should) | Should/Could/Later | Interactive seven-field count and field shortcuts tested in Chrome | Main PRD §5, §17.4 |
 | Vault | `V10` Secrets box (Could) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
-| Vault | `V11` Export and deletion | Must | Pending acceptance | Main PRD §5, §17.4 |
+| Vault | `V11` Export and deletion | Must | Partial - printable sample passport only, full export and deletion pending | Main PRD §5, §17.4 |
 | Vault | `V12` Expiry/review reminders (Should) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
 | Guardian | `G1` Inactivity monitoring and escalation | Must | Pending acceptance | Main PRD §5, §17.4 |
 | Guardian | `G2` Human verifier confirmation | Must | Pending acceptance | Main PRD §5, §17.4 |
@@ -38,7 +38,7 @@
 | Family | `C3` Status updates (Should) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
 | Family | `C4` Caregiver rota (Could) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
 | Cross-cutting | `P1` Hindi and English (Should in table; product launch target) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
-| Cross-cutting | `P2` Elder mode (Should) | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
+| Cross-cutting | `P2` Elder mode (Should) | Should/Could/Later | Partial - persistent large text tested in Chrome | Main PRD §5, §17.4 |
 | Cross-cutting | `P3` Offline Passport (Must) | Must | Pending acceptance | Main PRD §5, §17.4 |
 | Later | `R1` Medicine reminders | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
 | Later | `R2` Follow-up reminders | Should/Could/Later | Pending acceptance | Main PRD §5, §17.4 |
