@@ -1,0 +1,11 @@
+analysis/
+*.zip
+.env*
+!.env.example
+.venv/
+*.db*
+__pycache__/
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
